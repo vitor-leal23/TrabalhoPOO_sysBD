@@ -16,7 +16,6 @@ public class ClienteDAO {
             stmt.setString(3, cliente.getTelefone());
             stmt.setString(4, cliente.getEndereco());
 
-            // Converter java.util.Date para java.sql.Date
             if (cliente.getDataNascimento() != null) {
                 java.sql.Date dataSql = new java.sql.Date(cliente.getDataNascimento().getTime());
                 stmt.setDate(5, dataSql);
@@ -64,7 +63,6 @@ public class ClienteDAO {
                 cliente.setTelefone(rs.getString("telefone_cliente"));
                 cliente.setEndereco(rs.getString("endereco_cliente"));
 
-                // Recuperar java.sql.Date e converter para java.util.Date
                 java.sql.Date dataSql = rs.getDate("data_nasc_cliente");
                 if (dataSql != null) {
                     cliente.setDataNascimento(new java.util.Date(dataSql.getTime()));
@@ -74,5 +72,60 @@ public class ClienteDAO {
             }
         }
         return null;
+    }
+
+
+    public boolean atualizarCliente(Cliente cliente) throws SQLException, ClassNotFoundException {
+        String sql = "UPDATE cliente SET nome_cliente = ?, telefone_cliente = ?, endereco_cliente = ?, data_nasc_cliente = ? WHERE cpf_cliente = ?";
+
+        try (Connection conn = ConexaoBD.getConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, cliente.getNome());
+            stmt.setString(2, cliente.getTelefone());
+            stmt.setString(3, cliente.getEndereco());
+
+            if (cliente.getDataNascimento() != null) {
+                java.sql.Date dataSql = new java.sql.Date(cliente.getDataNascimento().getTime());
+                stmt.setDate(4, dataSql);
+            } else {
+                stmt.setDate(4, null);
+            }
+
+            stmt.setLong(5, cliente.getCpf());
+
+            int affectedRows = stmt.executeUpdate();
+            return affectedRows > 0;
+        }
+    }
+
+
+    public boolean atualizarEndereco(Long cpf, String novoEndereco) throws SQLException, ClassNotFoundException {
+        String sql = "UPDATE cliente SET endereco_cliente = ? WHERE cpf_cliente = ?";
+
+        try (Connection conn = ConexaoBD.getConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, novoEndereco);
+            stmt.setLong(2, cpf);
+
+            int affectedRows = stmt.executeUpdate();
+            return affectedRows > 0;
+        }
+    }
+
+
+    public boolean atualizarTelefone(Long cpf, String novoTelefone) throws SQLException, ClassNotFoundException {
+        String sql = "UPDATE cliente SET telefone_cliente = ? WHERE cpf_cliente = ?";
+
+        try (Connection conn = ConexaoBD.getConexao();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, novoTelefone);
+            stmt.setLong(2, cpf);
+
+            int affectedRows = stmt.executeUpdate();
+            return affectedRows > 0;
+        }
     }
 }

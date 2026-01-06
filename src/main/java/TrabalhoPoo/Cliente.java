@@ -9,7 +9,7 @@ public class Cliente {
     private Long cpf;
     private String telefone;
     private String endereco;
-    private Date dataNascimento;  // Alterado para Date
+    private Date dataNascimento;
 
     public Cliente() {}
 
@@ -61,13 +61,12 @@ public class Cliente {
         this.dataNascimento = dataNascimento;
     }
 
-    // Método auxiliar para converter string para Date
     public void setDataNascimentoString(String dataStr) throws ParseException {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
         this.dataNascimento = sdf.parse(dataStr);
     }
 
-    // Método auxiliar para formatar Date para string
+
     public String getDataNascimentoFormatada() {
         if (dataNascimento == null) return "";
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
